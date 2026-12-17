@@ -300,9 +300,12 @@ final class SceneTagStore: ObservableObject {
         // What Apple Intelligence sees in a few frames: vehicles, expressions, actions and moods that
         // Vision's fixed labels miss, especially in close-ups ("car", "laughter", "jumping").
         let pickCount = min(frames.count, min(6, max(2, Int(duration / 3))))
-        let pickIndices = Array(Set((0..<pickCount).map { i in
-            min(frames.count - 1, Int((Double(i) + 0.5) * Double(frames.count) / Double(pickCount)))
-        })).sorted()
+        var picked = Set<Int>()
+        for i in 0..<pickCount {
+            let centre = (Double(i) + 0.5) * Double(frames.count) / Double(pickCount)
+            picked.insert(min(frames.count - 1, Int(centre)))
+        }
+        let pickIndices = picked.sorted()
         var described: [(Double, [String])] = []
         for idx in pickIndices {
             let f = frames[idx]

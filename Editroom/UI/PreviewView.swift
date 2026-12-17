@@ -275,7 +275,7 @@ private struct MaskHandles: View {
 
     /// A point in the mask's own frame (unturned, from its centre, in viewer points at the picture's size) where it shows.
     private func local(_ lx: CGFloat, _ ly: CGFloat) -> CGPoint {
-        let a = mask.rotation * .pi / 180
+        let a = CGFloat(mask.rotation) * .pi / 180
         let rx = lx * cos(a) - ly * sin(a), ry = lx * sin(a) + ly * cos(a)
         let c = view(mask.x, mask.y), s = placed.scale
         return CGPoint(x: c.x + rx * s, y: c.y + ry * s)
@@ -308,7 +308,7 @@ private struct MaskHandles: View {
     /// An edge dragged: the mask grows or shrinks across that way (both edges, from its middle).
     private func resize(_ d: CGSize, dx: CGFloat, dy: CGFloat) {
         guard let s = start else { return }
-        let a = s.rotation * .pi / 180, k = placed.scale
+        let a = CGFloat(s.rotation) * .pi / 180, k = placed.scale
         // The drag in the mask's own (unturned) frame.
         let lx = (d.width * cos(a) + d.height * sin(a)) / k
         let ly = (-d.width * sin(a) + d.height * cos(a)) / k

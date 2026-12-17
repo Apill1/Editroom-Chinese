@@ -1,90 +1,108 @@
 <p align="center"><img src="docs/icon.png" width="128" alt="Editroom icon"></p>
 
-# Editroom
+# Editroom Chinese
 
-Fast and powerful video editing for Mac. Free, open source, and always yours.
+**English** | [简体中文](README.zh-CN.md)
 
-Editroom has the pro editing tools you need — color grading, speed ramps, transitions, audio mixing, loudness targets and exports in any shape — in a 7.5 MB app that plays 4K in realtime, with no proxies or buffering. Say what you want and watch Claude, ChatGPT or your Mac cut it for you.
+A community **Simplified Chinese localization** of [Editroom](https://github.com/robbietilton/Editroom) 1.3.7 — a free, open-source, fast video editor for macOS.
 
-Because it's open source, you can download the Xcode project and add, remove, or modify any feature to fit your workflow.
+This repository is based on the upstream MIT-licensed source code and on the Chinese translation from upstream PR [#10](https://github.com/robbietilton/Editroom/pull/10) by [Pengjingyu1992](https://github.com/Pengjingyu1992), updated and completed for version 1.3.7. It is not affiliated with the upstream author.
 
 ![Editroom](docs/screenshot.webp)
 
-## Installation
+## What's included
 
-Download the latest release from [GitHub Releases](https://github.com/robbietilton/Editroom/releases/latest), open the DMG and drag Editroom to Applications. Editroom checks for updates itself (Editroom › Check for Updates…).
+- Complete Simplified Chinese UI: menus, media library, sequence settings, inspector panels, timeline, export, Magic agent panel, settings and dialogs
+- Upstream Editroom 1.3.7 source code with all Chinese strings compiled in
+- String Catalog based localization (`Localizable.xcstrings`, `InfoPlist.xcstrings`)
+- A GitHub Actions workflow that builds an ad-hoc signed app without any signing certificate
 
-## Features
+## Download & install
 
-### Editing
-- Sharp from edit to export in 4K, in realtime: no lag, buffering, or proxies
-- Opens any format: iPhone, Canon, Sony, Nikon and Fuji footage, and files macOS can't open itself (MXF, MKV, WebM…)
-- Markers and in/out points, to mark the moments that matter and work on or export just part of your edit
-- Split, ripple delete, close gaps, detach audio, duplicate, freeze frame and reverse
-- Text and solids, on as many video and audio tracks as you need
-- Transparent video overlays (ProRes 4444 and HEVC with alpha) in playback, scrubbing and export
-- Editable keyboard shortcuts
+1. Download `Editroom-1.3.7-zh.1.app.zip` from [Releases](https://github.com/Apill1/Editroom-Chinese/releases/latest).
+2. Unzip it and move `Editroom.app` into `/Applications`.
+3. The build is ad-hoc signed (not notarized). Remove the quarantine flag before first launch:
 
-### Color
-- Color grading: load your own LUTs or pick a look, then fine-tune exposure, contrast, white balance and saturation
-- Copy a grade from one clip and paste it onto others
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/Editroom.app
+   ```
 
-### Speed and transitions
-- Speed ramps: slow down part of a clip, then ease back to normal speed
-- Dissolve, dip to black or wipe between clips
-- Fade picture and sound in and out, with a choice of curves
+   Or right-click the app and choose **Open** the first time.
 
-### Audio
-- Cut to the beat: cuts land on the beat of your music automatically
-- Solo, mute and set levels per track, with meters and waveforms
-- Even out audio levels across clips
-- Equalizer on any sound clip: presets like Clearer Voice and Background Music, or set Bass, Mid and Treble yourself
-- Voice Isolation: keep the voice and take out background noise
+The release build already carries the library-validation entitlement described below. Sparkle auto-updates are disabled for ad-hoc builds — update by downloading a newer release.
 
-### Export
-- Loudness targets: export at the right level for YouTube, podcasts or broadcast (-14 LUFS and others), no audio know-how needed
-- Export any shape: turn one edit into vertical, square or portrait, and choose what stays in frame
+## Build from source
 
-### Find any moment
-- Search for what's in a clip: people, places and things (beach, car, night, laughing, dog…)
-- Every clip is transcribed, so you can search what was said
+### GitHub Actions (no local Xcode needed)
 
-### Magic
-Say what you want, and watch it get cut. Type a request like *"Make an intro montage from the best moments. Cut to the beat. Slow-mo on @birthday-party when cake is thrown"* and pick who does the work:
+Fork or clone this repository, open **Actions → Build → Run workflow** (input `test_release: false`), wait for the run, then download the `CrystalFetch` artifact (the artifact name is inherited from the CI workflow template). Extract `CrystalFetch.xcarchive.tgz`; the app is at:
 
-- **Claude** — uses your Claude plan, through the Claude app
-- **ChatGPT** — uses your ChatGPT plan, through ChatGPT or Codex
-- **Local** — runs entirely on your Mac with Apple's on-device model, with nothing sent anywhere
+`CrystalFetch.xcarchive/Products/Applications/Editroom.app`
 
-Mention a clip with `@` or point at the playhead with `@playhead`. Every Magic edit can be undone.
+### Locally with Xcode
 
-### Works with AI agents
-- Claude and ChatGPT can edit an open project directly over MCP, with their own cursor on the timeline. Connect them in Settings › Magic; no API keys needed.
+Requires Xcode 16.2 or newer (the workflow uses Xcode 16.2 on a macOS 15 runner).
 
-## Requirements
+```sh
+git clone https://github.com/Apill1/Editroom-Chinese.git
+cd Editroom-Chinese
+xcodebuild archive \
+  -archivePath build/Editroom \
+  -scheme CrystalFetch \
+  -configuration Release \
+  CODE_SIGN_IDENTITY="-" \
+  ONLY_ACTIVE_ARCH=NO
+```
 
-- macOS 14 or later on a Mac with Apple silicon
-- Magic's Local option needs Apple Intelligence (macOS 26 or later)
-- Magic's Claude and ChatGPT options need the Claude app, or ChatGPT / Codex, signed in to your plan
-- Xcode 26 or later (to build from source)
+The scheme is named `CrystalFetch` because it comes from the CI workflow template; it builds `Editroom.app` (1.3.7). Then follow the signing section below.
 
-## Building
+## Signing and first launch (important)
 
-Open `Editroom.xcodeproj` and run the **Editroom** scheme.
+The app is ad-hoc signed and bundles `Sparkle.framework`. If you built it yourself, it must be re-signed with the library-validation entitlement; otherwise it crashes at launch with:
 
-## Releasing
+```
+Library not loaded: @rpath/Sparkle.framework/Versions/B/Sparkle
+mapping process and mapped file (non-platform) have different Team IDs
+```
 
-`scripts/release.sh` builds a Release version, signs it with Developer ID, notarizes and staples it, and packages it into `dist/Editroom-<version>.dmg`. `scripts/publish.sh` then creates the GitHub Release and updates the Sparkle feed (`appcast.xml`).
+Create `Editroom.entitlements`:
 
-They need, all kept outside this repository:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+</dict>
+</plist>
+```
 
-- a **Developer ID Application** certificate in the login keychain
-- notarization credentials saved with `xcrun notarytool store-credentials "editroom-notary" …`
-- the Sparkle signing key in the login keychain (`generate_keys --account editroom`)
-- [`create-dmg`](https://github.com/create-dmg/create-dmg) (`brew install create-dmg`) and [`gh`](https://cli.github.com)
+Then:
 
-## License
+```sh
+codesign --force --deep --options runtime --entitlements Editroom.entitlements --sign - /Applications/Editroom.app
+xattr -dr com.apple.quarantine /Applications/Editroom.app
+```
 
-MIT — see [LICENSE](LICENSE).
+The release zip is already re-signed this way.
 
-Editroom includes [FFmpeg](https://ffmpeg.org) 9.1, licensed under the GNU LGPL 2.1 or later, which it runs as a separate program to open formats macOS can't. See [Vendor/ffmpeg](Vendor/ffmpeg/README.md) for its source and build options. Updates are handled by [Sparkle](https://sparkle-project.org) (MIT).
+## Localization
+
+- `Editroom/Resources/Localizable.xcstrings` — String Catalog with the UI strings (879 keys in 1.3.7). Add more languages by adding locale columns in Xcode (or editing the JSON) and filling in translations.
+- `Editroom/Resources/InfoPlist.xcstrings` — Info.plist strings.
+- `Editroom/App/L10n.swift` — `L10n.tr(_:)` and `L10n.fmt(_:_:)` helpers.
+- `Info.plist` — `CFBundleLocalizations` lists `en` and `zh-Hans`.
+- Custom UI components (such as `PillButton`, `Card`, `Row`, `SettingsSection`, `ParamRow`) localize their `String` parameters internally.
+
+To add a completely new language, add the locale to both `.xcstrings` files, list it in `CFBundleLocalizations`, then rebuild. System-provided dialogs follow the macOS system language.
+
+The Chinese translation originally targeted v1.0.7 (upstream PR #10); it was merged into 1.3.7 here with the new 1.3.7 strings translated and UI helper components wired up.
+
+## Credits & license
+
+- [Editroom](https://github.com/robbietilton/Editroom) by Robbie Tilton — MIT License
+- Simplified Chinese translation from upstream PR [#10](https://github.com/robbietilton/Editroom/pull/10) by Pengjingyu1992
+- Additional 1.3.7 localization, build fixes and packaging in this repository
+
+Licensed under the MIT License; see [LICENSE](LICENSE).

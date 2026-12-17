@@ -8,7 +8,7 @@
 
 本仓库基于上游 MIT 源码，并整合了上游 PR [#10](https://github.com/robbietilton/Editroom/pull/10) 中 [Pengjingyu1992](https://github.com/Pengjingyu1992) 的简体中文翻译，补齐了 1.3.7 新增的界面文案。与上游作者无关。
 
-![Editroom 中文界面](docs/screenshot-zh.png)
+![Editroom 中文界面](docs/screenshot-zh-v2.png)
 
 ## 包含内容
 

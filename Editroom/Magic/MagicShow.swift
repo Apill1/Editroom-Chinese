@@ -1548,7 +1548,7 @@ final class MagicShow: NSObject {
         if first {
             // Swings out of the button toward its target, curving one way or the other.
             let dx = b.x - a.x, dy = b.y - a.y
-            let turn = (agent.angle > .pi ? 0.6 : -0.6) * (0.6 + 0.4 * sin(agent.angle * 3))
+            let turn = CGFloat((agent.angle > .pi ? 0.6 : -0.6) * (0.6 + 0.4 * sin(agent.angle * 3)))
             return CGPoint(x: a.x + (dx * cos(turn) - dy * sin(turn)) * 0.45, y: a.y + (dx * sin(turn) + dy * cos(turn)) * 0.45)
         }
         let mid = CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)

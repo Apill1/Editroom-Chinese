@@ -1,32 +1,90 @@
-CrystalFetch
-============
-[![Build](https://github.com/TuringSoftware/CrystalFetch/workflows/Build/badge.svg?branch=main&event=push)][1]
+<p align="center"><img src="docs/icon.png" width="128" alt="Editroom icon"></p>
 
-CrystalFetch is a macOS application that creates Windows® 11 installer ISO images. It can be used with [UTM virtual machines][3] as well as other VM solutions.
+# Editroom
 
-Note: CrystalFetch is not affiliated with Microsoft and a valid license is required to install Windows® 11.
+Fast and powerful video editing for Mac. Free, open source, and always yours.
 
-<p align="center">
-  <img alt="CrystalFetch logo" src="Source/Assets.xcassets/AppIcon.appiconset/icon_128x128.png" srcset="Source/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x@2x.png 2x" /><br />
-  <img alt="CrystalFetch screenshot" src="Extras/screen.png" />
-</p>
+Editroom has the pro editing tools you need — color grading, speed ramps, transitions, audio mixing, loudness targets and exports in any shape — in a 7.5 MB app that plays 4K in realtime, with no proxies or buffering. Say what you want and watch Claude, ChatGPT or your Mac cut it for you.
 
-Building
---------
-1. Make sure submodules are fetched with `git submodule update --init`
-2. If you have a paid Apple Developer license, copy `CodeSigning.xcconfig.sample` to `CodeSigning.xcconfig` and fill out the file with your developer information.
-3. If you do not have a paid Apple Developer license, you need to disable library validation. For each build target in the project, go to "Signing & Capabilities" and check "Disable Library Validation".
-4. You can now build and run the project from Xcode.
+Because it's open source, you can download the Xcode project and add, remove, or modify any feature to fit your workflow.
 
-Credits
--------
-CrystalFetch uses [UUPDump][3] APIs and converter scripts.
+![Editroom](docs/screenshot.webp)
 
-CrystalFetch uses [esd2iso][4] by Technogeezer.
+## Installation
 
-This project is not affiliated with Microsoft Corporation. Windows® is a registered trademark of Microsoft Corporation.
+Download the latest release from [GitHub Releases](https://github.com/robbietilton/Editroom/releases/latest), open the DMG and drag Editroom to Applications. Editroom checks for updates itself (Editroom › Check for Updates…).
 
-  [1]: https://github.com/TuringSoftware/CrystalFetch/actions?query=event%3Arelease+workflow%3ABuild
-  [2]: https://mac.getutm.app
-  [3]: https://uupdump.net
-  [4]: https://communities.vmware.com/t5/VMware-Fusion-Documents/w11arm-esd2iso-a-utility-to-create-Windows-11-ARM-ISOs-from/ta-p/2957381
+## Features
+
+### Editing
+- Sharp from edit to export in 4K, in realtime: no lag, buffering, or proxies
+- Opens any format: iPhone, Canon, Sony, Nikon and Fuji footage, and files macOS can't open itself (MXF, MKV, WebM…)
+- Markers and in/out points, to mark the moments that matter and work on or export just part of your edit
+- Split, ripple delete, close gaps, detach audio, duplicate, freeze frame and reverse
+- Text and solids, on as many video and audio tracks as you need
+- Transparent video overlays (ProRes 4444 and HEVC with alpha) in playback, scrubbing and export
+- Editable keyboard shortcuts
+
+### Color
+- Color grading: load your own LUTs or pick a look, then fine-tune exposure, contrast, white balance and saturation
+- Copy a grade from one clip and paste it onto others
+
+### Speed and transitions
+- Speed ramps: slow down part of a clip, then ease back to normal speed
+- Dissolve, dip to black or wipe between clips
+- Fade picture and sound in and out, with a choice of curves
+
+### Audio
+- Cut to the beat: cuts land on the beat of your music automatically
+- Solo, mute and set levels per track, with meters and waveforms
+- Even out audio levels across clips
+- Equalizer on any sound clip: presets like Clearer Voice and Background Music, or set Bass, Mid and Treble yourself
+- Voice Isolation: keep the voice and take out background noise
+
+### Export
+- Loudness targets: export at the right level for YouTube, podcasts or broadcast (-14 LUFS and others), no audio know-how needed
+- Export any shape: turn one edit into vertical, square or portrait, and choose what stays in frame
+
+### Find any moment
+- Search for what's in a clip: people, places and things (beach, car, night, laughing, dog…)
+- Every clip is transcribed, so you can search what was said
+
+### Magic
+Say what you want, and watch it get cut. Type a request like *"Make an intro montage from the best moments. Cut to the beat. Slow-mo on @birthday-party when cake is thrown"* and pick who does the work:
+
+- **Claude** — uses your Claude plan, through the Claude app
+- **ChatGPT** — uses your ChatGPT plan, through ChatGPT or Codex
+- **Local** — runs entirely on your Mac with Apple's on-device model, with nothing sent anywhere
+
+Mention a clip with `@` or point at the playhead with `@playhead`. Every Magic edit can be undone.
+
+### Works with AI agents
+- Claude and ChatGPT can edit an open project directly over MCP, with their own cursor on the timeline. Connect them in Settings › Magic; no API keys needed.
+
+## Requirements
+
+- macOS 14 or later on a Mac with Apple silicon
+- Magic's Local option needs Apple Intelligence (macOS 26 or later)
+- Magic's Claude and ChatGPT options need the Claude app, or ChatGPT / Codex, signed in to your plan
+- Xcode 26 or later (to build from source)
+
+## Building
+
+Open `Editroom.xcodeproj` and run the **Editroom** scheme.
+
+## Releasing
+
+`scripts/release.sh` builds a Release version, signs it with Developer ID, notarizes and staples it, and packages it into `dist/Editroom-<version>.dmg`. `scripts/publish.sh` then creates the GitHub Release and updates the Sparkle feed (`appcast.xml`).
+
+They need, all kept outside this repository:
+
+- a **Developer ID Application** certificate in the login keychain
+- notarization credentials saved with `xcrun notarytool store-credentials "editroom-notary" …`
+- the Sparkle signing key in the login keychain (`generate_keys --account editroom`)
+- [`create-dmg`](https://github.com/create-dmg/create-dmg) (`brew install create-dmg`) and [`gh`](https://cli.github.com)
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+Editroom includes [FFmpeg](https://ffmpeg.org) 9.1, licensed under the GNU LGPL 2.1 or later, which it runs as a separate program to open formats macOS can't. See [Vendor/ffmpeg](Vendor/ffmpeg/README.md) for its source and build options. Updates are handled by [Sparkle](https://sparkle-project.org) (MIT).

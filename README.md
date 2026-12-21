@@ -41,7 +41,7 @@ Fork or clone this repository, open **Actions → Build → Run workflow** (inpu
 
 ### Locally with Xcode
 
-Requires Xcode 16.2 or newer (the workflow uses Xcode 16.2 on a macOS 15 runner).
+Requires Xcode 26.6 or newer (the workflow uses Xcode 26.6 on a macOS 26 Intel runner).
 
 ```sh
 git clone https://github.com/Apill1/Editroom-Chinese.git
@@ -89,7 +89,7 @@ The release zip is already re-signed this way.
 
 ## Localization
 
-- `Editroom/Resources/Localizable.xcstrings` — String Catalog with the UI strings (890 keys in 1.3.12). Add more languages by adding locale columns in Xcode (or editing the JSON) and filling in translations.
+- `Editroom/Resources/Localizable.xcstrings` — String Catalog with the UI strings (892 keys in 1.3.12). Add more languages by adding locale columns in Xcode (or editing the JSON) and filling in translations.
 - `Editroom/Resources/InfoPlist.xcstrings` — Info.plist strings.
 - `Editroom/App/L10n.swift` — `L10n.tr(_:)` and `L10n.fmt(_:_:)` helpers.
 - `Info.plist` — `CFBundleLocalizations` lists `en` and `zh-Hans`.

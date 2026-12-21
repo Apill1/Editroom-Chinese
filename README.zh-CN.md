@@ -41,7 +41,7 @@ Fork 或克隆这个仓库，打开 **Actions → Build → Run workflow**（输
 
 ### 本机用 Xcode
 
-需要 Xcode 16.2 或更新版本（工作流用的是 macOS 15 runner 上的 Xcode 16.2）。
+需要 Xcode 26.6 或更新版本（工作流用的是 macOS 26 runner 上的 Xcode 26.6）。
 
 ```sh
 git clone https://github.com/Apill1/Editroom-Chinese.git
@@ -89,7 +89,7 @@ Release 里的压缩包已经按这个方式重签过。
 
 ## 本地化说明
 
-- `Editroom/Resources/Localizable.xcstrings` — String Catalog，放界面文案（1.3.12 共 890 个 key）。在 Xcode 里加语言列（或直接改 JSON）填翻译就行
+- `Editroom/Resources/Localizable.xcstrings` — String Catalog，放界面文案（1.3.12 共 892 个 key）。在 Xcode 里加语言列（或直接改 JSON）填翻译就行
 - `Editroom/Resources/InfoPlist.xcstrings` — Info.plist 文案
 - `Editroom/App/L10n.swift` — `L10n.tr(_:)` 和 `L10n.fmt(_:_:)` 两个辅助函数
 - `Info.plist` — `CFBundleLocalizations` 列了 `en` 和 `zh-Hans`

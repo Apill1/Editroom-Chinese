@@ -302,7 +302,8 @@ final class SceneTagStore: ObservableObject {
         let pickCount = min(frames.count, min(6, max(2, Int(duration / 3))))
         var picked = Set<Int>()
         for i in 0..<pickCount {
-            let centre = (Double(i) + 0.5) * Double(frames.count) / Double(pickCount)
+            let offset = Double(i) + 0.5
+            let centre = offset * Double(frames.count) / Double(pickCount)
             picked.insert(min(frames.count - 1, Int(centre)))
         }
         let pickIndices = picked.sorted()
@@ -319,7 +320,7 @@ final class SceneTagStore: ObservableObject {
     /// Up to a dozen keywords for a frame from Apple's on-device model (macOS 27 with Apple Intelligence
     /// that can see images); nil where it can't.
     nonisolated static func describe(_ image: CGImage) async -> [String]? {
-        #if canImport(FoundationModels)
+        #if compiler(>=6.4) && canImport(FoundationModels)
         if #available(macOS 27.0, *) {
             let model = SystemLanguageModel.default
             guard model.isAvailable, model.capabilities.contains(.vision) else { return nil }

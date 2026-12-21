@@ -20,12 +20,12 @@ on:
 
 env:
   PRODUCT_NAME: CrystalFetch
-  BUILD_XCODE_PATH: /Applications/Xcode_26.6.app
+  BUILD_XCODE_PATH: /Applications/Xcode_27.1.app
 
 jobs:
   build:
     name: Build
-    runs-on: macos-26-intel
+    runs-on: xcode-27
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -49,7 +49,7 @@ jobs:
           path: ${{ env.PRODUCT_NAME }}.xcarchive.tgz
   package:
     name: Package
-    runs-on: macos-26-intel
+    runs-on: xcode-27
     needs: [build]
     if: github.event_name == 'release' || github.event.inputs.test_release == 'true'
     steps:
@@ -112,7 +112,7 @@ jobs:
           asset_content_type: application/octet-stream
   submit:
     name: Submit
-    runs-on: macos-26-intel
+    runs-on: xcode-27
     needs: [build]
     if: github.event_name == 'release' || github.event.inputs.test_release == 'true'
     steps:

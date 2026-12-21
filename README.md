@@ -1,25 +1,25 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Editroom icon"></p>
+<p align="left"><img src="docs/readme-icon.png" width="108" alt="Editroom icon"></p>
 
 # Editroom Chinese
 
 **English** | [简体中文](README.zh-CN.md)
 
-A community **Simplified Chinese localization** of [Editroom](https://github.com/robbietilton/Editroom) 1.3.7 — a free, open-source, fast video editor for macOS.
+A community **Simplified Chinese localization** of [Editroom](https://github.com/robbietilton/Editroom) 1.3.12 — a free, open-source, fast video editor for macOS.
 
-This repository is based on the upstream MIT-licensed source code and on the Chinese translation from upstream PR [#10](https://github.com/robbietilton/Editroom/pull/10) by [Pengjingyu1992](https://github.com/Pengjingyu1992), updated and completed for version 1.3.7. It is not affiliated with the upstream author.
+This repository is based on the upstream MIT-licensed source code and on the Chinese translation from upstream PR [#10](https://github.com/robbietilton/Editroom/pull/10) by [Pengjingyu1992](https://github.com/Pengjingyu1992), updated and completed for version 1.3.12. It is not affiliated with the upstream author.
 
 ![Editroom](docs/screenshot.webp)
 
 ## What's included
 
 - Complete Simplified Chinese UI: menus, media library, sequence settings, inspector panels, timeline, export, Magic agent panel, settings and dialogs
-- Upstream Editroom 1.3.7 source code with all Chinese strings compiled in
+- Upstream Editroom 1.3.12 source code with all Chinese strings compiled in
 - String Catalog based localization (`Localizable.xcstrings`, `InfoPlist.xcstrings`)
 - A GitHub Actions workflow that builds an ad-hoc signed app without any signing certificate
 
 ## Download & install
 
-1. Download `Editroom-1.3.7-zh.1.app.zip` from [Releases](https://github.com/Apill1/Editroom-Chinese/releases/latest).
+1. Download `Editroom-1.3.12-zh.1.app.zip` from [Releases](https://github.com/Apill1/Editroom-Chinese/releases/latest).
 2. Unzip it and move `Editroom.app` into `/Applications`.
 3. The build is ad-hoc signed (not notarized). Remove the quarantine flag before first launch:
 
@@ -54,7 +54,7 @@ xcodebuild archive \
   ONLY_ACTIVE_ARCH=NO
 ```
 
-The scheme is named `CrystalFetch` because it comes from the CI workflow template; it builds `Editroom.app` (1.3.7). Then follow the signing section below.
+The scheme is named `CrystalFetch` because it comes from the CI workflow template; it builds `Editroom.app` (1.3.12). Then follow the signing section below.
 
 ## Signing and first launch (important)
 
@@ -89,7 +89,7 @@ The release zip is already re-signed this way.
 
 ## Localization
 
-- `Editroom/Resources/Localizable.xcstrings` — String Catalog with the UI strings (879 keys in 1.3.7). Add more languages by adding locale columns in Xcode (or editing the JSON) and filling in translations.
+- `Editroom/Resources/Localizable.xcstrings` — String Catalog with the UI strings (890 keys in 1.3.12). Add more languages by adding locale columns in Xcode (or editing the JSON) and filling in translations.
 - `Editroom/Resources/InfoPlist.xcstrings` — Info.plist strings.
 - `Editroom/App/L10n.swift` — `L10n.tr(_:)` and `L10n.fmt(_:_:)` helpers.
 - `Info.plist` — `CFBundleLocalizations` lists `en` and `zh-Hans`.
@@ -97,12 +97,12 @@ The release zip is already re-signed this way.
 
 To add a completely new language, add the locale to both `.xcstrings` files, list it in `CFBundleLocalizations`, then rebuild. System-provided dialogs follow the macOS system language.
 
-The Chinese translation originally targeted v1.0.7 (upstream PR #10); it was merged into 1.3.7 here with the new 1.3.7 strings translated and UI helper components wired up.
+The Chinese translation originally targeted v1.0.7 (upstream PR #10); it was merged into 1.3.12 here with the new 1.3.12 strings translated and UI helper components wired up.
 
 ## Credits & license
 
 - [Editroom](https://github.com/robbietilton/Editroom) by Robbie Tilton — MIT License
 - Simplified Chinese translation from upstream PR [#10](https://github.com/robbietilton/Editroom/pull/10) by Pengjingyu1992
-- Additional 1.3.7 localization, build fixes and packaging in this repository
+- Additional 1.3.12 localization, build fixes and packaging in this repository
 
 Licensed under the MIT License; see [LICENSE](LICENSE).

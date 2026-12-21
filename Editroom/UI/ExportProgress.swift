@@ -41,7 +41,7 @@ struct ExportProgressPill: View {
                 Text("Cancelled").font(.system(size: 11.5, weight: .medium)).foregroundStyle(Theme.textDim)
             }
             if queue.waiting > 0 {
-                Text("+\(queue.waiting)").font(Theme.mono(10)).foregroundStyle(Theme.textDim)
+                Text(L10n.fmt("+%lld", queue.waiting)).font(Theme.mono(10)).foregroundStyle(Theme.textDim)
             }
         }
         .padding(.horizontal, 11)
